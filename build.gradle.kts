@@ -7,17 +7,17 @@ import net.ltgt.gradle.errorprone.errorprone
 plugins {
     java
     `java-library`
-    id("com.diffplug.spotless") version "8.11.0"
+    id("com.diffplug.spotless") version "8.12.0"
     id("com.vanniktech.maven.publish") version "0.37.0" apply false
     id("net.ltgt.errorprone") version "5.2.0"
     id("org.springframework.boot") version "3.5.16" apply false
     id("io.spring.dependency-management") version "1.1.7" apply false
     // Native image builds: applied only by the scheduled smoke test (.github/workflows/native-image.yml).
-    id("org.graalvm.buildtools.native") version "1.1.19" apply false
+    id("org.graalvm.buildtools.native") version "1.1.21" apply false
     // Kotlin 1.9.25 is the version Spring Boot 3.5 manages: actor-kotlin's metadata stays readable
     // by the Kotlin compiler Boot 3.5 applications use.
-    kotlin("jvm") version "2.4.21" apply false
-    kotlin("plugin.spring") version "2.4.21" apply false
+    kotlin("jvm") version "2.5.0" apply false
+    kotlin("plugin.spring") version "2.5.0" apply false
 }
 
 repositories {
@@ -180,13 +180,13 @@ configure(subprojects.filter { !it.isPlatform() }) {
         // Only add error-prone dependencies for non-example projects
         if (!project.path.startsWith(":example")) {
             errorprone("com.uber.nullaway:nullaway:0.14.4")
-            errorprone("com.google.errorprone:error_prone_core:2.53.0")
+            errorprone("com.google.errorprone:error_prone_core:2.54.0")
         }
 
         if (project.path == ":actor-core" || project.path.startsWith(":example")) {
             testImplementation("org.apache.pekko:pekko-actor-testkit-typed_3:$pekkoVersion")
         }
-        testImplementation("org.awaitility:awaitility:4.3.0")
+        testImplementation("org.awaitility:awaitility:4.4.1")
     }
 
     tasks.withType<Test> {
